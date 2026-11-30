@@ -1,0 +1,62 @@
+# ============================================================
+# Root ignore rules for the database learning repo.
+# Each subproject may add its own .gitignore; those rules apply
+# on top of these.
+# ============================================================
+
+# Rust build artifacts
+target/
+**/*.rs.bk
+
+# Node / JS build artifacts
+node_modules/
+dist/
+build/
+.next/
+.nuxt/
+coverage/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Go build artifacts
+*.test
+*.out
+/bin/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Local database data / runtime volumes
+.pgdata/
+mysql-data/
+mongo-data/
+redis-data/
+elasticsearch-data/
+influx-data/
+neo4j-data/
+qdrant-data/
+*.sqlite
+*.sqlite3
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Logs
+*.log
