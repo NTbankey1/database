@@ -1,0 +1,75 @@
+// Prisma Schema cho MySQL Learning Project
+// Giải thích: Prisma được chọn vì:
+// 1. Type-safe: Tự động generate TypeScript types từ schema
+// 2. Migration system mạnh mẽ và an toàn
+// 3. Developer experience tốt với Prisma Studio
+// 4. Hỗ trợ tốt cho MySQL với các tính năng như transactions, raw queries
+// 5. Performance tốt với connection pooling tự động
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// USER MODEL
+// ============================================
+// Bảng User lưu thông tin người dùng
+// Indexes được tạo để tối ưu các truy vấn phổ biến:
+// - email: unique index để đảm bảo email không trùng lặp và tăng tốc lookup
+// - username: index để tăng tốc tìm kiếm theo username
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique @db.VarChar(255)
+  username  String   @unique @db.VarChar(100)
+  firstName String   @db.VarChar(100)
+  lastName  String   @db.VarChar(100)
+  password  String   @db.VarChar(255) // Trong thực tế nên hash password
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Quan hệ 1-n với Post: Một user có thể có nhiều posts
+  // ON DELETE CASCADE: Khi xóa user, tất cả posts của user đó cũng bị xóa
+  posts Post[]
+
+  // Indexes để tối ưu performance
+  @@index([email], name: "idx_user_email")
+  @@index([username], name: "idx_user_username")
+  @@index([isActive], name: "idx_user_is_active")
+  @@index([createdAt], name: "idx_user_created_at")
+  @@map("users")
+}
+
+// ============================================
+// POST MODEL
+// ============================================
+// Bảng Post lưu thông tin bài viết
+// Foreign key constraint đảm bảo tính toàn vẹn dữ liệu
+model Post {
+  id          Int      @id @default(autoincrement())
+  title       String   @db.VarChar(255)
+  content     String   @db.Text
+  published   Boolean  @default(false)
+  viewCount   Int      @default(0)
+  likeCount   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Foreign key: Mỗi post phải thuộc về một user
+  // ON DELETE CASCADE: Khi xóa user, posts của user đó cũng bị xóa
+  authorId    Int
+  author      User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  // Indexes để tối ưu các truy vấn phổ biến
+  @@index([authorId], name: "idx_post_author_id") // Tăng tốc JOIN với User
+  @@index([published], name: "idx_post_published") // Tăng tốc filter published posts
+  @@index([createdAt], name: "idx_post_created_at") // Tăng tốc sắp xếp theo thời gian
+  @@index([authorId, published], name: "idx_post_author_published") // Composite index cho truy vấn phức tạp
+  @@map("posts")
+}
+
