@@ -1,0 +1,138 @@
+// Prisma Schema cho PostgreSQL Learning Project
+// PostgreSQL được chọn vì:
+// 1. Open-source và mạnh mẽ hơn MySQL
+// 2. Hỗ trợ JSON, Array, Full-text search, GiST indexes
+// 3. Advanced features: CTE, Window functions, Materialized views
+// 4. ACID compliance tốt hơn
+// 5. Extensible với extensions (PostGIS, pg_trgm, etc.)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// USER MODEL
+// ============================================
+// Bảng User với các tính năng PostgreSQL-specific
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  username  String   @unique
+  firstName String
+  lastName  String
+  password  String
+  isActive  Boolean  @default(true)
+  
+  // PostgreSQL-specific: JSONB field để lưu metadata
+  metadata  Json?    @default("{}")
+  
+  // PostgreSQL-specific: Array field để lưu tags
+  tags      String[]
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relationships
+  posts     Post[]
+  comments  Comment[]
+  profile   UserProfile?
+
+  // Indexes
+  @@index([email])
+  @@index([username])
+  @@index([isActive])
+  @@index([createdAt])
+  // PostgreSQL-specific: GIN index cho array search
+  @@index([tags(ops: Raw("gin_trgm_ops"))], type: Gin)
+  @@map("users")
+}
+
+// ============================================
+// USER PROFILE MODEL (One-to-One)
+// ============================================
+model UserProfile {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @unique
+  bio       String?  @db.Text
+  avatar    String?
+  location  String?
+  website   String?
+  
+  // PostgreSQL-specific: JSONB cho social links
+  socialLinks Json?  @default("{}")
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_profiles")
+}
+
+// ============================================
+// POST MODEL
+// ============================================
+model Post {
+  id          Int      @id @default(autoincrement())
+  title       String
+  content     String   @db.Text
+  slug        String   @unique
+  
+  // PostgreSQL-specific: Array field cho tags
+  tags        String[]
+  
+  // PostgreSQL-specific: JSONB cho metadata
+  metadata    Json?    @default("{}")
+  
+  published   Boolean  @default(false)
+  viewCount   Int      @default(0)
+  likeCount   Int      @default(0)
+  
+  // PostgreSQL-specific: Full-text search vector
+  // (Sẽ được tạo bằng trigger hoặc migration)
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  publishedAt DateTime?
+
+  authorId    Int
+  author      User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  comments    Comment[]
+
+  // Indexes
+  @@index([authorId])
+  @@index([published])
+  @@index([createdAt])
+  @@index([authorId, published])
+  @@index([slug])
+  // PostgreSQL-specific: GIN index cho full-text search
+  @@index([tags(ops: Raw("gin_trgm_ops"))], type: Gin)
+  @@map("posts")
+}
+
+// ============================================
+// COMMENT MODEL
+// ============================================
+model Comment {
+  id        Int      @id @default(autoincrement())
+  content   String   @db.Text
+  authorId  Int
+  postId    Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@index([postId])
+  @@index([authorId])
+  @@index([createdAt])
+  @@map("comments")
+}
+
