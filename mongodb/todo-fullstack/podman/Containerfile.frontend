@@ -1,0 +1,15 @@
+# syntax=docker/dockerfile:1
+FROM node:20-alpine
+WORKDIR /app
+ENV NODE_ENV=production
+
+COPY ../frontend/package.json ./package.json
+RUN npm install --omit=dev
+
+COPY ../frontend .
+
+# Build and then use vite preview to serve
+RUN npm run build
+
+EXPOSE 4173
+CMD ["npm", "run", "preview", "--", "--host", "0.0.0.0", "--port", "4173"]

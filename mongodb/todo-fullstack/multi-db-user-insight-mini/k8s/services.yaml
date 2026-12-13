@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: user-nodeport
+spec:
+  selector:
+    app: user-service
+  ports:
+    - port: 8000
+      targetPort: 8000
+      nodePort: 30080
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: activity-nodeport
+spec:
+  selector:
+    app: activity-service
+  ports:
+    - port: 8001
+      targetPort: 8001
+      nodePort: 30081
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: analytics-nodeport
+spec:
+  selector:
+    app: analytics-service
+  ports:
+    - port: 8002
+      targetPort: 8002
+      nodePort: 30082
+  type: NodePort
