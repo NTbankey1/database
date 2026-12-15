@@ -5,7 +5,7 @@ During development, API calls to `/api/*` are proxied to `http://localhost:5000`
 No CORS setup is required in dev.
 
 ## Environment Variables
-Optionally override the backend base in production or custom setups by creating `.env` in `frontend/`:
+Optionally override the backend base in production or custom setups by creating `.env` in `frontend/` (see `.env.example`):
 
 ```
 VITE_API_BASE_URL=https://your-backend-host

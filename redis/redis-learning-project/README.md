@@ -20,6 +20,9 @@ Học các tính năng của Redis:
 # Install dependencies
 npm install
 
+# Configure environment (tuỳ chọn — mặc định kết nối localhost:6379)
+cp .env.example .env
+
 # Start Redis server (nếu chưa có)
 # Docker: docker run -d -p 6379:6379 redis:alpine
 # Hoặc cài đặt Redis locally

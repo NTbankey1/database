@@ -5,9 +5,13 @@
 - MongoDB running locally or a MongoDB Atlas URI
 
 ## Environment Variables
-Create a `.env` file in `backend/` with:
+Create a `.env` file in `backend/` (or copy `.env.example`):
 
+```bash
+cp .env.example .env
 ```
+
+```env
 PORT=5000
 MONGODB_URI=mongodb://localhost:27017/todo_fullstack
 # Set allowed origin for CORS (use * for any during development)

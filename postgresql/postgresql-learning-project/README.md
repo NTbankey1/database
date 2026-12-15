@@ -19,8 +19,12 @@ Học các tính năng nâng cao của PostgreSQL:
 # Install dependencies
 npm install
 
+# Setup environment
+cp .env.example .env
+
 # Setup database
 # Tạo PostgreSQL database và cập nhật DATABASE_URL trong .env
+createdb postgresql_learning
 
 # Generate Prisma Client
 npm run prisma:generate
