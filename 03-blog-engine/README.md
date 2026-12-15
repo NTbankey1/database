@@ -69,6 +69,6 @@ GET /posts/:id/with-comments
 
 ---
 
-**Location:** `/home/ntbankey/Documents/LEARNING-SYSTEM/05-PROJECTS/02-database/03-blog-engine`
+**Location:** `03-blog-engine/`
 
 **Progress:** 3/11 projects complete! ✅

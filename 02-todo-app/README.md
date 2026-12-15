@@ -29,7 +29,7 @@
 ## 🚀 Quick Start
 
 ```bash
-cd /home/ntbankey/Documents/LEARNING-SYSTEM/05-PROJECTS/02-database/02-todo-app
+cd 02-todo-app
 
 # Setup
 cp .env.example .env
@@ -246,4 +246,4 @@ CREATE TABLE todo_history (
 
 **Happy learning! 🚀**
 
-Location: `/home/ntbankey/Documents/LEARNING-SYSTEM/05-PROJECTS/02-database/02-todo-app`
+Location: `02-todo-app/`

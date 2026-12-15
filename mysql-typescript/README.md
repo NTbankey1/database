@@ -184,7 +184,7 @@ mysql-learning-project/
 ### Bước 1: Clone và Cài Đặt Dependencies
 
 ```bash
-cd mysql-learning-project
+cd mysql-typescript
 npm install
 ```
 

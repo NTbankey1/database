@@ -246,7 +246,7 @@ mysql-go-project/
 ### Bước 1: Clone và Cài Đặt Dependencies
 
 ```bash
-cd mysql-go-project
+cd mysql-go
 go mod download
 ```
 

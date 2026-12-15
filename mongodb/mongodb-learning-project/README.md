@@ -40,7 +40,7 @@ Dự án này được thiết kế để giúp bạn hiểu sâu về MongoDB t
 ### 1. Clone hoặc tải dự án
 
 ```bash
-cd mongodb-learning-project
+cd mongodb/mongodb-learning-project
 ```
 
 ### 2. Cài đặt dependencies

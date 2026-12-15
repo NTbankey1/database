@@ -126,7 +126,7 @@ Full scan (type=ALL):
 
 ### Chạy Tất Cả Examples:
 ```bash
-cd /home/ntbankey/Documents/LEARNING-SYSTEM/05-PROJECTS/02-database/database-performance-tuning
+cd database-performance-tuning
 npm run dev all
 ```
 
