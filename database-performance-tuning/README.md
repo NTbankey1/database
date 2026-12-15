@@ -467,11 +467,16 @@ database-performance-tuning/
 │   │   ├── 03-n-plus-one.ts       # N+1 solutions
 │   │   ├── 04-query-rewriting.ts  # Query optimization
 │   │   └── 05-pagination.ts       # Pagination patterns
+│   ├── benchmarks/
+│   │   └── run-all.ts             # Index, N+1, pagination, rewrite benchmarks
 │   ├── utils/
 │   │   └── helpers.ts             # EXPLAIN formatter, timer
 │   ├── test-data/
 │   │   └── seed-large-dataset.ts  # Generate 1.6M records
 │   └── index.ts                   # Main application
+├── docs/
+│   ├── explain-guide.md           # Deep dive vào EXPLAIN
+│   └── index-strategy.md          # Index design patterns
 ├── docker-compose.yml             # MySQL with slow query log
 ├── init.sql                       # Database schema
 ├── package.json
