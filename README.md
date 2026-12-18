@@ -141,6 +141,9 @@ cp .env.example .env && docker compose up -d mysql && go run cmd/api/main.go
 - File `.env` chứa cấu hình local (không commit) — luôn copy từ `.env.example`.
 - Build artifacts (`target/`, `node_modules/`, `dist/`) đã được `.gitignore` loại khỏi repo.
 - Dữ liệu database chạy local/Docker được ignore (`.pgdata/`, `mysql-data/`, ...).
+- Kiểm tra link tài liệu & đường dẫn máy cá nhân: `python3 scripts/check_docs.py`
+  (cũng chạy tự động trong GitHub Actions cùng với build/test `mysql-go` và
+  typecheck `database-performance-tuning`).
 
 ---
 
