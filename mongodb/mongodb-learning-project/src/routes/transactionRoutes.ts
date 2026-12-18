@@ -16,10 +16,11 @@ router.post('/user-with-post', async (req, res) => {
     const { userData, postData } = req.body;
 
     if (!userData || !postData) {
-      return res.status(400).json({
+      res.status(400).json({
         success: false,
         message: 'userData và postData là bắt buộc',
       });
+      return;
     }
 
     const result = await transactionService.createUserWithFirstPost(
@@ -45,7 +46,7 @@ router.post('/user-with-post', async (req, res) => {
 router.delete('/user-and-posts/:userId', async (req, res) => {
   try {
     const { userId } = req.params;
-    const result = await transactionService.deleteUserAndPosts(userId);
+    await transactionService.deleteUserAndPosts(userId);
 
     res.status(200).json({
       success: true,
@@ -66,10 +67,11 @@ router.post('/transfer-likes', async (req, res) => {
     const { fromPostId, toPostId } = req.body;
 
     if (!fromPostId || !toPostId) {
-      return res.status(400).json({
+      res.status(400).json({
         success: false,
         message: 'fromPostId và toPostId là bắt buộc',
       });
+      return;
     }
 
     const result = await transactionService.transferLikes(fromPostId, toPostId);

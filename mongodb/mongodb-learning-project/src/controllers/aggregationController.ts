@@ -11,7 +11,7 @@ export class AggregationController {
    * GET /api/analytics/posts-by-author
    * Đếm số lượng posts theo author
    */
-  async getPostCountByAuthor(req: Request, res: Response): Promise<void> {
+  async getPostCountByAuthor(_req: Request, res: Response): Promise<void> {
     try {
       const result = await aggregationService.getPostCountByAuthor();
 
@@ -31,7 +31,7 @@ export class AggregationController {
    * GET /api/analytics/posts-with-authors
    * Lấy posts kèm thông tin author chi tiết
    */
-  async getPostsWithAuthorDetails(req: Request, res: Response): Promise<void> {
+  async getPostsWithAuthorDetails(_req: Request, res: Response): Promise<void> {
     try {
       const result = await aggregationService.getPostsWithAuthorDetails();
 
@@ -51,7 +51,7 @@ export class AggregationController {
    * GET /api/analytics/post-statistics
    * Thống kê tổng quan về posts
    */
-  async getPostStatistics(req: Request, res: Response): Promise<void> {
+  async getPostStatistics(_req: Request, res: Response): Promise<void> {
     try {
       const result = await aggregationService.getPostStatistics();
 
@@ -71,7 +71,7 @@ export class AggregationController {
    * GET /api/analytics/post-analytics
    * Phân tích đa chiều về posts
    */
-  async getPostAnalytics(req: Request, res: Response): Promise<void> {
+  async getPostAnalytics(_req: Request, res: Response): Promise<void> {
     try {
       const result = await aggregationService.getPostAnalytics();
 
@@ -91,7 +91,7 @@ export class AggregationController {
    * GET /api/analytics/posts-by-popularity
    * Phân loại posts theo độ phổ biến
    */
-  async getPostsByPopularity(req: Request, res: Response): Promise<void> {
+  async getPostsByPopularity(_req: Request, res: Response): Promise<void> {
     try {
       const result = await aggregationService.getPostsByPopularity();
 

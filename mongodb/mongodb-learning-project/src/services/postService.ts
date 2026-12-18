@@ -1,5 +1,4 @@
 import { IPost, Post } from '../models/Post.js';
-import { IUser } from '../models/User.js';
 import { Types } from 'mongoose';
 
 export interface CreatePostDto {
@@ -157,10 +156,10 @@ export class PostService {
    * Lấy posts phổ biến nhất
    */
   async getPopularPosts(limit: number = 10): Promise<IPost[]> {
-    const posts = await Post.findPopular(limit).populate(
-      'author',
-      'username firstName lastName'
-    );
+    const posts = await Post.find({ isPublished: true })
+      .sort({ views: -1, likes: -1 })
+      .limit(limit)
+      .populate('author', 'username firstName lastName');
     return posts;
   }
 }

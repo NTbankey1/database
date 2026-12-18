@@ -159,12 +159,14 @@ postSchema.pre('save', function (next) {
 });
 
 /**
- * Post-remove hook: Có thể dùng để cleanup dữ liệu liên quan
+ * Post-delete hook: Có thể dùng để cleanup dữ liệu liên quan
+ * (Mongoose 8 bỏ middleware 'remove' — dùng 'deleteOne' / 'findOneAndDelete')
  */
-postSchema.post('remove', function (doc, next) {
-  console.log(`Post "${doc.title}" đã được xóa`);
-  // Có thể xóa comments liên quan ở đây
-  next();
+postSchema.post('findOneAndDelete', function (doc) {
+  if (doc) {
+    console.log(`Post "${doc.title}" đã được xóa`);
+    // Có thể xóa comments liên quan ở đây
+  }
 });
 
 export const Post: Model<IPost> = mongoose.model<IPost>('Post', postSchema);
