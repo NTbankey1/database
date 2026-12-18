@@ -120,7 +120,7 @@ export class UserController {
    * GET /api/users/stats/post-count
    * Lấy users với số lượng posts (Aggregate với COUNT và GROUP BY)
    */
-  async getUsersWithPostCount(req: Request, res: Response): Promise<void> {
+  async getUsersWithPostCount(_req: Request, res: Response): Promise<void> {
     try {
       const users = await userService.getUsersWithPostCount();
 
@@ -202,7 +202,7 @@ export class UserController {
    * GET /api/users/stats/total
    * Lấy tổng số users (Aggregate COUNT)
    */
-  async getTotalUsers(req: Request, res: Response): Promise<void> {
+  async getTotalUsers(_req: Request, res: Response): Promise<void> {
     try {
       const total = await userService.getTotalUsers();
       const active = await userService.getActiveUsersCount();

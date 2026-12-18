@@ -14,8 +14,11 @@ export interface UpdatePostData {
   published?: boolean;
 }
 
+export type PostAuthorSummary = Pick<User, 'id' | 'username' | 'firstName' | 'lastName'> &
+  Partial<Pick<User, 'email'>>;
+
 export interface PostWithAuthor extends Post {
-  author: User;
+  author: PostAuthorSummary;
 }
 
 export interface PostStats {

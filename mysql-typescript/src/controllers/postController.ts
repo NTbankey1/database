@@ -90,7 +90,7 @@ export class PostController {
    * GET /api/posts/published
    * Lấy published posts với author info
    */
-  async getPublishedPosts(req: Request, res: Response): Promise<void> {
+  async getPublishedPosts(_req: Request, res: Response): Promise<void> {
     try {
       const posts = await postService.getPublishedPostsWithAuthors();
 
@@ -181,7 +181,7 @@ export class PostController {
    * GET /api/posts/stats/by-author
    * Thống kê posts theo author (GROUP BY)
    */
-  async getPostCountByAuthor(req: Request, res: Response): Promise<void> {
+  async getPostCountByAuthor(_req: Request, res: Response): Promise<void> {
     try {
       const stats = await postService.getPostCountByAuthor();
 
@@ -200,7 +200,7 @@ export class PostController {
    * GET /api/posts/stats/overview
    * Thống kê tổng hợp posts (COUNT, AVG, SUM)
    */
-  async getPostStats(req: Request, res: Response): Promise<void> {
+  async getPostStats(_req: Request, res: Response): Promise<void> {
     try {
       const stats = await postService.getPostStats();
 
@@ -219,7 +219,7 @@ export class PostController {
    * GET /api/posts/stats/author-stats
    * Thống kê views và likes theo author (GROUP BY với SUM và AVG)
    */
-  async getAuthorStats(req: Request, res: Response): Promise<void> {
+  async getAuthorStats(_req: Request, res: Response): Promise<void> {
     try {
       const stats = await postService.getAuthorStats();
 
