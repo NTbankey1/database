@@ -145,7 +145,7 @@ export class SearchController {
   /**
    * GET /api/analytics - Get search analytics
    */
-  async getAnalytics(req: Request, res: Response): Promise<void> {
+  async getAnalytics(_req: Request, res: Response): Promise<void> {
     try {
       const analytics = await searchService.getAnalytics();
       res.json(analytics);
