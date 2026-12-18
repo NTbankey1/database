@@ -217,4 +217,3 @@ func (u *userUsecase) GetUserStats() (*UserStats, error) {
 		Inactive: total - active,
 	}, nil
 }
-

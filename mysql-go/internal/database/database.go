@@ -88,4 +88,3 @@ func Migrate() error {
 		&domain.Post{}, // Child table - migrate after parent
 	)
 }
-

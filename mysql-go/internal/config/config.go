@@ -129,4 +129,3 @@ func SetupLogger(level string) {
 		PrettyPrint:     true,
 	})
 }
-

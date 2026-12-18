@@ -48,18 +48,18 @@ type PostRepository interface {
 
 // PostCountByAuthor represents post count grouped by author
 type PostCountByAuthor struct {
-	AuthorID  uint   `json:"author_id"`
-	PostCount int64  `json:"post_count"`
-	Author    *User  `json:"author,omitempty"`
+	AuthorID  uint  `json:"author_id"`
+	PostCount int64 `json:"post_count"`
+	Author    *User `json:"author,omitempty"`
 }
 
 // PostStats represents aggregate statistics for posts
 type PostStats struct {
-	TotalPosts    int64   `json:"total_posts"`
+	TotalPosts     int64   `json:"total_posts"`
 	PublishedPosts int64   `json:"published_posts"`
-	AverageViews  float64 `json:"average_views"`
-	TotalViews    int64   `json:"total_views"`
-	TotalLikes    int64   `json:"total_likes"`
+	AverageViews   float64 `json:"average_views"`
+	TotalViews     int64   `json:"total_views"`
+	TotalLikes     int64   `json:"total_likes"`
 }
 
 // AuthorStats represents statistics grouped by author
@@ -71,4 +71,3 @@ type AuthorStats struct {
 	TotalLikes   int64   `json:"total_likes"`
 	AverageViews float64 `json:"average_views"`
 }
-

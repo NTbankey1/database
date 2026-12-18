@@ -246,4 +246,3 @@ func (u *postUsecase) TransferPosts(fromUserID, toUserID uint) (int, error) {
 
 	return len(posts), nil
 }
-

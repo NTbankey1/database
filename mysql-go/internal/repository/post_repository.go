@@ -172,4 +172,3 @@ func (r *postRepository) GetAuthorStats() ([]domain.AuthorStats, error) {
 
 	return results, nil
 }
-

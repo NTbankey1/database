@@ -135,4 +135,3 @@ func (r *userRepository) GetActiveUsersWithMinPosts(minPosts int) ([]domain.User
 
 	return results, err
 }
-

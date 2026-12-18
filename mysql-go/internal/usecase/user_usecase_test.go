@@ -88,10 +88,10 @@ func (m *MockUserRepository) GetActiveUsersWithMinPosts(minPosts int) ([]domain.
 
 // TestCreateUser tests creating a user
 func TestCreateUser(t *testing.T) {
-	mockRepo := new(MockUserRepository)
-	usecase := NewUserUsecase(mockRepo)
-
 	t.Run("Success", func(t *testing.T) {
+		mockRepo := new(MockUserRepository)
+		usecase := NewUserUsecase(mockRepo)
+
 		mockRepo.On("GetByEmail", "test@example.com").Return(nil, errors.New("not found"))
 		mockRepo.On("GetByUsername", "testuser").Return(nil, errors.New("not found"))
 		mockRepo.On("Create", mock.AnythingOfType("*domain.User")).Return(nil)
@@ -111,6 +111,9 @@ func TestCreateUser(t *testing.T) {
 	})
 
 	t.Run("EmailAlreadyExists", func(t *testing.T) {
+		mockRepo := new(MockUserRepository)
+		usecase := NewUserUsecase(mockRepo)
+
 		existingUser := &domain.User{ID: 1, Email: "test@example.com"}
 		mockRepo.On("GetByEmail", "test@example.com").Return(existingUser, nil)
 
@@ -129,6 +132,9 @@ func TestCreateUser(t *testing.T) {
 	})
 
 	t.Run("MissingFields", func(t *testing.T) {
+		mockRepo := new(MockUserRepository)
+		usecase := NewUserUsecase(mockRepo)
+
 		user, err := usecase.CreateUser("", "testuser", "Test", "User", "password123")
 		assert.Error(t, err)
 		assert.Nil(t, user)
@@ -239,4 +245,3 @@ func TestDeleteUser(t *testing.T) {
 		assert.Contains(t, err.Error(), "user not found")
 	})
 }
-

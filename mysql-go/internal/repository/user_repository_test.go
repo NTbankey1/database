@@ -3,7 +3,6 @@ package repository
 import (
 	"mysql-go-project/internal/domain"
 	"testing"
-	"time"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/suite"
@@ -14,10 +13,10 @@ import (
 // UserRepositoryTestSuite defines the test suite
 type UserRepositoryTestSuite struct {
 	suite.Suite
-	db           *gorm.DB
-	userRepo     domain.UserRepository
-	testUser     *domain.User
-	testUser2    *domain.User
+	db        *gorm.DB
+	userRepo  domain.UserRepository
+	testUser  *domain.User
+	testUser2 *domain.User
 }
 
 // SetupTest runs before each test
@@ -156,8 +155,13 @@ func (suite *UserRepositoryTestSuite) TestCount() {
 // TestCountActive tests counting active users
 func (suite *UserRepositoryTestSuite) TestCountActive() {
 	// Create users
-	suite.userRepo.Create(suite.testUser)  // Active
-	suite.userRepo.Create(suite.testUser2) // Inactive
+	assert.NoError(suite.T(), suite.userRepo.Create(suite.testUser))  // Active
+	assert.NoError(suite.T(), suite.userRepo.Create(suite.testUser2)) // Inactive
+
+	// GORM skips zero-value bool fields that have a `default:true` tag on Create,
+	// so flip the second user to inactive explicitly.
+	err := suite.db.Model(&domain.User{}).Where("id = ?", suite.testUser2.ID).Update("is_active", false).Error
+	assert.NoError(suite.T(), err)
 
 	// Count active users
 	count, err := suite.userRepo.CountActive()
@@ -169,4 +173,3 @@ func (suite *UserRepositoryTestSuite) TestCountActive() {
 func TestUserRepositorySuite(t *testing.T) {
 	suite.Run(t, new(UserRepositoryTestSuite))
 }
-

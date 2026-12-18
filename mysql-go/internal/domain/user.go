@@ -49,4 +49,3 @@ type UserWithPostCount struct {
 	User
 	PostCount int64 `json:"post_count"`
 }
-

@@ -2,7 +2,6 @@ package main
 
 import (
 	"context"
-	"fmt"
 	"net/http"
 	"os"
 	"os/signal"
@@ -11,7 +10,6 @@ import (
 
 	"mysql-go-project/internal/config"
 	"mysql-go-project/internal/database"
-	"mysql-go-project/internal/domain"
 	"mysql-go-project/internal/repository"
 	"mysql-go-project/internal/router"
 	"mysql-go-project/internal/usecase"
@@ -95,4 +93,3 @@ func main() {
 
 	logrus.Info("Server exited")
 }
-

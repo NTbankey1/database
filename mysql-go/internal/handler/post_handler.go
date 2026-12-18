@@ -349,8 +349,7 @@ func (h *PostHandler) TransferPosts(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, gin.H{
-		"message":          "Posts transferred successfully",
+		"message":           "Posts transferred successfully",
 		"transferred_posts": count,
 	})
 }
-

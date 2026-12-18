@@ -66,8 +66,8 @@ func SetupRouter(userUsecase usecase.UserUsecase, postUsecase usecase.PostUsecas
 			"message": "MySQL Go Learning Project API",
 			"version": "1.0.0",
 			"endpoints": gin.H{
-				"users": "/api/users",
-				"posts": "/api/posts",
+				"users":  "/api/users",
+				"posts":  "/api/posts",
 				"health": "/health",
 			},
 		})
@@ -75,4 +75,3 @@ func SetupRouter(userUsecase usecase.UserUsecase, postUsecase usecase.PostUsecas
 
 	return router
 }
-
