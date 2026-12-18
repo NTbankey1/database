@@ -1,4 +1,5 @@
 import { InfluxDB, Point, QueryApi, WriteApi } from '@influxdata/influxdb-client';
+import { HealthAPI } from '@influxdata/influxdb-client-apis';
 import * as dotenv from 'dotenv';
 
 dotenv.config();
@@ -20,7 +21,7 @@ export const getQueryApi = (): QueryApi => {
 
 export const checkConnection = async (): Promise<boolean> => {
   try {
-    const health = await influxDB.health();
+    const health = await new HealthAPI(influxDB).getHealth();
     console.log('✅ InfluxDB connection successful:', health.status);
     return health.status === 'pass';
   } catch (error) {
