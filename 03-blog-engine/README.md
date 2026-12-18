@@ -71,4 +71,4 @@ GET /posts/:id/with-comments
 
 **Location:** `03-blog-engine/`
 
-**Progress:** 3/11 projects complete! ✅
+**Progress:** 11/11 projects complete! ✅
